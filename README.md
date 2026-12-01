@@ -3,7 +3,7 @@
 **Intent-Guided Feature Modulation for Dynamic Image Processing**
 
 Course project for **Digital Image Processing (DIP)**.
-Paper: *Semantic Task-Conditioned Perceptual Adaptation (STPA): Intent-Guided Feature Modulation for Dynamic Image Processing* (see [`STPA.pdf`](./STPA.pdf)).
+Paper: *Semantic Task-Conditioned Perceptual Adaptation (STPA): Intent-Guided Feature Modulation for Dynamic Image Processing*
 
 ![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?logo=pytorch&logoColor=white)
 ![HuggingFace](https://img.shields.io/badge/%F0%9F%A4%97%20Transformers-FFD21E)
@@ -25,10 +25,8 @@ Paper: *Semantic Task-Conditioned Perceptual Adaptation (STPA): Intent-Guided Fe
 9. [Development History](#development-history)
 10. [Limitations](#limitations)
 11. [Future Work](#future-work)
-12. [Authors](#authors)
-13. [Citation](#citation)
-14. [Acknowledgements](#acknowledgements)
-15. [License](#license)
+12. [Acknowledgements](#acknowledgements)
+13. [License](#license)
 
 ---
 
@@ -153,27 +151,8 @@ The loss decreases monotonically. Figures (`assets/`):
 
 Confidence is highest when the intent matches an object in the image and drops for irrelevant intents, which is consistent with intent-aware (rather than intent-blind) processing. This is an **n = 1 illustration**, not a systematic evaluation.
 
-## Repository Structure
-
-```
-.
-├── README.md
-├── STPA.pdf                 # The paper
-├── dip1.ipynb               # Main notebook: COCO-STPA construction, STPA v1/v2/v3, evaluation
-├── dip_dataset.ipynb        # Exploratory GQA 5k-subset preparation (not used for final results)
-├── assets/
-│   ├── stpa_v3_loss_curve.png
-│   ├── top10_confusion_matrix.png
-│   └── architecture.png     # Fig. 1 from the paper
-└── requirements.txt         # (optional) see Getting Started
-```
-
-> If your main notebook is still named `dip1ipynb` (no dot), rename it to `dip1.ipynb` so GitHub renders it.
-
 ### Notebook guide
-
-**`dip1.ipynb`: main pipeline**
-
+**`model run.ipynb`**
 | Stage | What it does |
 |---|---|
 | Setup | Install `transformers datasets accelerate timm pillow`, select CUDA/CPU |
@@ -185,7 +164,7 @@ Confidence is highest when the intent matches an object in the image and drops f
 | Evaluation | Accuracy, macro precision/recall/F1, confusion matrix (top-10 classes), counterfactual intent test, loss curve |
 | Export | Saves checkpoints (`stpa_v1/v2/v3.pth`) and metrics (`.json`) to Google Drive |
 
-**`dip_dataset.ipynb`: GQA exploration**
+**`dataset.ipynb`: GQA exploration**
 
 The original plan was to build STPA on [GQA](https://cs.stanford.edu/people/dorarad/gqa/). This notebook:
 
@@ -202,7 +181,7 @@ Everything was developed and run on **Google Colab (GPU)**.
 
 ### Run on Colab (recommended)
 
-1. Open `dip1.ipynb` in Colab (*Runtime → Change runtime type → GPU*).
+1. Open `model run.ipynb` in Colab (*Runtime → Change runtime type → GPU*).
 2. Run the cells top to bottom. The first cell installs dependencies and the COCO subset is streamed from the Hugging Face Hub (the first load downloads large shards, so it takes a while).
 3. The notebook mounts Google Drive and saves checkpoints/results to `/content/drive/MyDrive/DIP/`. Create that folder first, or change the save paths.
 
@@ -217,7 +196,7 @@ cd <your-repo>
 python -m venv .venv && source .venv/bin/activate
 pip install torch transformers datasets accelerate timm pillow scikit-learn matplotlib jupyter
 
-jupyter notebook dip1.ipynb
+jupyter notebook model run.ipynb
 ```
 
 Remove or replace the Colab-only cells (`google.colab` Drive mounting) and the `/content/drive/...` paths when running locally. A CUDA GPU is strongly recommended.
@@ -233,8 +212,8 @@ timm
 pillow
 scikit-learn
 matplotlib
-ijson      # only for dip_dataset.ipynb
-pandas     # only for dip_dataset.ipynb
+ijson      # only for dataset.ipynb
+pandas     # only for dataset.ipynb
 ```
 
 ## Inference Example
@@ -314,29 +293,6 @@ We are explicit about scope:
 3. Build a larger, quantitative counterfactual evaluation set with aggregate calibration statistics.
 4. Move modulation inside the transformer's attention (Q/K/V) blocks.
 5. Evaluate on GQA and Visual Genome, add localization/attention visualization, and build an unknown-intent / OOD detector from the confidence behavior.
-
-## Authors
-
-<!-- Replace with your team details -->
-- **Name 1**: Student ID
-- **Name 2**: Student ID
-- **Name 3**: Student ID
-
-Course: Digital Image Processing (DIP), *Your University / Department*
-Supervisor: *Course Teacher's Name*
-
-## Citation
-
-If you use this work, please cite:
-
-```bibtex
-@misc{stpa2026,
-  title  = {Semantic Task-Conditioned Perceptual Adaptation (STPA): Intent-Guided Feature Modulation for Dynamic Image Processing},
-  author = {Your Name and Co-authors},
-  year   = {2026},
-  note   = {Course project, Digital Image Processing}
-}
-```
 
 ## Acknowledgements
 
